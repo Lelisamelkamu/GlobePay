@@ -4,159 +4,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GlobePay | Connect Money. Connect Worlds.</title>
+  <title>GlobePay | Global FinTech Demo</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <header>
-    <h2>GlobePay</h2>
+<header>
+  <h2>GlobePay</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#converter">Converter</a>
+    <a href="#history">History</a>
+  </nav>
+</header>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#features">Features</a>
-      <a href="#converter">Converter</a>
-      <a href="#history">History</a>
-    </nav>
-  </header>
+<main>
 
-  <main>
+<section class="hero" id="home">
+  <h1>Connect Money. Connect Worlds.</h1>
+  <p>Explore the future of international payments with GlobePay.</p>
+  <a href="#dashboard" class="btn">Explore Dashboard</a>
+  <p class="notice">Educational demo only. No real money transfers.</p>
+</section>
 
-    <section class="hero" id="home">
-      <h1>Connect Money. Connect Worlds.</h1>
-      <p>
-        Explore the future of international payments
-        with GlobePay.
-      </p>
-      <a href="#converter" class="btn">
-        Try Our Converter
-      </a>
-      <p class="notice">
-        Educational demo only. No real money transfers.
-      </p>
-    </section>
+<section id="about">
+  <h2>About GlobePay</h2>
+  <p>
+    GlobePay is an educational FinTech demo project
+    designed to demonstrate currency conversion
+    and simulated transactions.
+  </p>
+</section>
 
-    <section id="about">
-      <h2>About GlobePay</h2>
-      <p>
-        GlobePay is an educational FinTech demo project
-        designed to demonstrate international currency
-        conversion and simulated transactions.
-      </p>
-    </section>
+<section id="dashboard">
+  <h2>GlobePay Dashboard</h2>
+  <p>Your demo activity overview.</p>
 
-    <section id="features">
-      <h2>Our Features</h2>
+  <div class="features">
+    <article>
+      <h3>Total Transactions</h3>
+      <h2 id="totalTransactions">0</h2>
+    </article>
 
-      <div class="features">
-        <article>
-          <h3>Currency Converter</h3>
-          <p>Convert between different currencies.</p>
-        </article>
+    <article>
+      <h3>Total Demo Amount</h3>
+      <h2 id="totalAmount">0.00</h2>
+    </article>
 
-        <article>
-          <h3>Demo Transfers</h3>
-          <p>Explore simulated money transfers.</p>
-        </article>
+    <article>
+      <h3>Supported Currencies</h3>
+      <h2 id="currencyCount">4</h2>
+    </article>
+  </div>
+</section>
 
-        <article>
-          <h3>Transaction History</h3>
-          <p>View your demo transaction records.</p>
-        </article>
-      </div>
-    </section>
+<section id="features">
+  <h2>Our Features</h2>
+  <div class="features">
+    <article>
+      <h3>Currency Converter</h3>
+      <p>Convert between different currencies.</p>
+    </article>
 
-    <section id="converter">
-      <h2>Currency Converter</h2>
+    <article>
+      <h3>Demo Transfers</h3>
+      <p>Explore simulated transactions.</p>
+    </article>
 
-      <div class="converter-box">
+    <article>
+      <h3>Transaction History</h3>
+      <p>View your demo records.</p>
+    </article>
+  </div>
+</section>
 
-        <label for="amount">Amount</label>
-        <input
-          type="number"
-          id="amount"
-          placeholder="Enter amount"
-          min="0"
-        >
+<section id="converter">
+  <h2>Currency Converter</h2>
 
-        <label for="from">From</label>
-        <select id="from">
-          <option value="USD">USD</option>
-          <option value="EUR">EUR</option>
-          <option value="GBP">GBP</option>
-          <option value="ETB">ETB</option>
-        </select>
+  <div class="converter-box">
+    <label for="amount">Amount</label>
+    <input type="number" id="amount" placeholder="Enter amount" min="0">
 
-        <label for="to">To</label>
-        <select id="to">
-          <option value="ETB">ETB</option>
-          <option value="USD">USD</option>
-          <option value="EUR">EUR</option>
-          <option value="GBP">GBP</option>
-        </select>
+    <label for="from">From</label>
+    <select id="from">
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+      <option value="GBP">GBP</option>
+      <option value="ETB">ETB</option>
+    </select>
 
-        <button onclick="convertCurrency()">
-          Convert Currency
-        </button>
+    <label for="to">To</label>
+    <select id="to">
+      <option value="ETB">ETB</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+      <option value="GBP">GBP</option>
+    </select>
 
-        <p id="result"></p>
+    <button onclick="convertCurrency()">Convert Currency</button>
+    <p id="result"></p>
+  </div>
 
-      </div>
+  <p class="notice">Sample exchange rates for demonstration only.</p>
+</section>
 
-      <p class="notice">
-        Exchange rates are sample values for demonstration.
-      </p>
-    </section>
+<section id="history">
+  <h2>Transaction History</h2>
+  <p>Your demo transactions will appear here.</p>
 
-    <section id="history">
-      <h2>Transaction History</h2>
-      <p>Your demo transactions will appear here.</p>
+  <div class="converter-box">
+    <label for="demoAmount">Amount</label>
+    <input type="number" id="demoAmount" placeholder="Enter amount" min="0">
 
-      <div class="converter-box">
+    <label for="demoCurrency">Currency</label>
+    <select id="demoCurrency">
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+      <option value="GBP">GBP</option>
+      <option value="ETB">ETB</option>
+    </select>
 
-        <label for="demoAmount">Amount</label>
-        <input
-          type="number"
-          id="demoAmount"
-          placeholder="Enter amount"
-          min="0"
-        >
+    <button onclick="addTransaction()">Add Demo Transaction</button>
+    <div id="transactionList"></div>
+  </div>
 
-        <label for="demoCurrency">Currency</label>
-        <select id="demoCurrency">
-          <option value="USD">USD</option>
-          <option value="EUR">EUR</option>
-          <option value="GBP">GBP</option>
-          <option value="ETB">ETB</option>
-        </select>
+  <p class="notice">Demo only. No real money is transferred.</p>
+</section>
 
-        <button onclick="addTransaction()">
-          Add Demo Transaction
-        </button>
+</main>
 
-        <div id="transactionList"></div>
+<footer>
+  <h3>GlobePay</h3>
+  <p>Connect Money. Connect Worlds.</p>
+  <p>&copy; 2027 GlobePay Demo Project.</p>
+  <p class="notice">Educational demonstration only.</p>
+</footer>
 
-      </div>
-
-      <p class="notice">
-        Demo only. No real money is transferred.
-      </p>
-    </section>
-
-  </main>
-
-  <footer>
-    <h3>GlobePay</h3>
-    <p>Connect Money. Connect Worlds.</p>
-    <p>&copy; 2027 GlobePay Demo Project.</p>
-    <p class="notice">
-      Educational demonstration only.
-    </p>
-  </footer>
-
-  <script src="script.js"></script>
-
+<script src="script.js"></script>
 </body>
 </html>
