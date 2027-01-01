@@ -1,15 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>GlobePay | Connect Money. Connect Worlds.</title>
+
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Explore international payments with GlobePay.">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <link rel="manifest" href="/GlobePay/manifest.json">
   <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
 <header>
   <h2>GlobePay</h2>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
@@ -23,60 +36,88 @@
 </header>
 
 <main>
+
 <section class="hero" id="home">
   <h1>Connect Money. Connect Worlds.</h1>
   <p>Explore international payments with GlobePay.</p>
   <a href="#countries" class="btn">Explore Countries</a>
-  <p class="notice">Educational demo only. No real money transfers.</p>
+  <p class="notice">
+    Educational demo only. No real money transfers.
+  </p>
 </section>
 
 <section id="about">
   <h2>About GlobePay</h2>
-  <p>GlobePay is an educational FinTech demo for currency conversion and simulated international transactions.</p>
+  <p>
+    GlobePay is an educational FinTech demo for
+    currency conversion and simulated international transactions.
+  </p>
 </section>
 
 <section id="login">
   <h2>GlobePay Account</h2>
+
   <div class="converter-box">
+
     <div id="loginForm">
       <label for="username">Your Demo Name</label>
-      <input id="username" type="text" placeholder="Enter a demo name">
-      <button onclick="demoLogin()">Sign Up / Login</button>
+      <input id="username" type="text"
+        placeholder="Enter a demo name">
+
+      <button onclick="demoLogin()">
+        Sign Up / Login
+      </button>
     </div>
+
     <div id="userPanel" hidden>
       <h3 id="welcomeMessage">Welcome!</h3>
       <button onclick="demoLogout()">Logout</button>
     </div>
+
     <p id="loginMessage"></p>
+
   </div>
-  <p class="notice">Demo profile only. Do not enter real passwords or sensitive information.</p>
+
+  <p class="notice">
+    Demo profile only. Do not enter real passwords or sensitive information.
+  </p>
 </section>
 
 <section id="dashboard">
   <h2>GlobePay Dashboard</h2>
   <p>Your demo activity overview.</p>
+
   <div class="features">
+
     <article>
       <h3>Total Transactions</h3>
       <h2 id="totalTransactions">0</h2>
     </article>
+
     <article>
       <h3>Total Demo Amount</h3>
       <h2 id="totalAmount">0.00 USD</h2>
     </article>
+
     <article>
       <h3>Supported Currencies</h3>
       <h2 id="currencyCount">12</h2>
     </article>
+
   </div>
 </section>
 
 <section id="countries">
   <h2>Global Countries & Currencies</h2>
   <p>Choose a country to discover its currency.</p>
+
   <div class="converter-box">
+
     <label for="countrySelect">Select Country</label>
-    <select id="countrySelect" onchange="showCountryCurrency()">
+
+    <select id="countrySelect"
+      onchange="showCountryCurrency()">
+
       <option value="">Choose a country</option>
       <option value="ET">🇪🇹 Ethiopia</option>
       <option value="US">🇺🇸 United States</option>
@@ -90,8 +131,11 @@
       <option value="ZA">🇿🇦 South Africa</option>
       <option value="AE">🇦🇪 United Arab Emirates</option>
       <option value="AU">🇦🇺 Australia</option>
+
     </select>
+
     <div id="countryResult" aria-live="polite"></div>
+
   </div>
 
   <div class="country-grid">
@@ -108,14 +152,20 @@
     <article>🇦🇪 UAE <strong>AED</strong></article>
     <article>🇦🇺 Australia <strong>AUD</strong></article>
   </div>
-  <p class="notice">Starter country list. More countries can be added later.</p>
+
+  <p class="notice">
+    Starter country list. More countries can be added later.
+  </p>
 </section>
 
 <section id="converter">
   <h2>Currency Converter</h2>
+
   <div class="converter-box">
+
     <label for="amount">Amount</label>
-    <input type="number" id="amount" min="0" step="any" placeholder="Enter amount">
+    <input type="number" id="amount"
+      min="0" step="any" placeholder="Enter amount">
 
     <label for="from">From</label>
     <select id="from"></select>
@@ -123,24 +173,38 @@
     <label for="to">To</label>
     <select id="to"></select>
 
-    <button onclick="convertCurrency()">Convert Currency</button>
+    <button onclick="convertCurrency()">
+      Convert Currency
+    </button>
+
     <p id="result" aria-live="polite"></p>
+
   </div>
-  <p class="notice">Illustrative sample rates only. These are not live exchange rates.</p>
+
+  <p class="notice">
+    Illustrative sample rates only. These are not live exchange rates.
+  </p>
 </section>
 
 <section id="transfer">
   <h2>Global Demo Transfer</h2>
   <p>Try a simulated international transfer.</p>
+
   <div class="converter-box">
+
     <label for="senderName">Sender Name</label>
-    <input id="senderName" type="text" placeholder="Your demo name">
+    <input id="senderName" type="text"
+      placeholder="Your demo name">
 
     <label for="receiverName">Receiver Name</label>
-    <input id="receiverName" type="text" placeholder="Receiver demo name">
+    <input id="receiverName" type="text"
+      placeholder="Receiver demo name">
 
     <label for="receiverCountry">Receiver Country</label>
-    <select id="receiverCountry" onchange="updateTransferCurrency()">
+
+    <select id="receiverCountry"
+      onchange="updateTransferCurrency()">
+
       <option value="">Choose receiver country</option>
       <option value="ET">🇪🇹 Ethiopia</option>
       <option value="US">🇺🇸 United States</option>
@@ -154,51 +218,105 @@
       <option value="ZA">🇿🇦 South Africa</option>
       <option value="AE">🇦🇪 United Arab Emirates</option>
       <option value="AU">🇦🇺 Australia</option>
+
     </select>
 
     <label for="transferCurrency">Receiver Currency</label>
+
     <select id="transferCurrency" disabled>
       <option value="">Choose a country first</option>
     </select>
-    <p class="notice">Currency is selected automatically from the receiver country.</p>
+
+    <p class="notice">
+      Currency is selected automatically from the receiver country.
+    </p>
 
     <label for="transferAmount">Transfer Amount</label>
-    <input id="transferAmount" type="number" min="0" step="any" placeholder="Enter amount">
 
-    <button onclick="simulateTransfer()">Simulate Transfer</button>
+    <input id="transferAmount" type="number"
+      min="0" step="any" placeholder="Enter amount">
+
+    <button onclick="simulateTransfer()">
+      Simulate Transfer
+    </button>
+
     <p id="transferResult" aria-live="polite"></p>
+
   </div>
 
   <div id="receipt" class="receipt-box" hidden>
+
     <h2>GlobePay Receipt</h2>
-    <p><strong>Transaction ID:</strong> <span id="receiptId"></span></p>
-    <p><strong>Sender:</strong> <span id="receiptSender"></span></p>
-    <p><strong>Receiver:</strong> <span id="receiptReceiver"></span></p>
-    <p><strong>Country:</strong> <span id="receiptCountry"></span></p>
-    <p><strong>Amount:</strong> <span id="receiptAmount"></span></p>
-    <p><strong>Date:</strong> <span id="receiptDate"></span></p>
+
+    <p><strong>Transaction ID:</strong>
+      <span id="receiptId"></span>
+    </p>
+
+    <p><strong>Sender:</strong>
+      <span id="receiptSender"></span>
+    </p>
+
+    <p><strong>Receiver:</strong>
+      <span id="receiptReceiver"></span>
+    </p>
+
+    <p><strong>Country:</strong>
+      <span id="receiptCountry"></span>
+    </p>
+
+    <p><strong>Amount:</strong>
+      <span id="receiptAmount"></span>
+    </p>
+
+    <p><strong>Date:</strong>
+      <span id="receiptDate"></span>
+    </p>
+
     <p><strong>Status:</strong> Simulated only</p>
-    <button onclick="printReceipt()">Print Receipt</button>
-    <p class="notice">Demo receipt only. No real payment was made.</p>
+
+    <button onclick="printReceipt()">
+      Print Receipt
+    </button>
+
+    <p class="notice">
+      Demo receipt only. No real payment was made.
+    </p>
+
   </div>
-  <p class="notice">No bank connection or real transfer occurs.</p>
+
+  <p class="notice">
+    No bank connection or real transfer occurs.
+  </p>
 </section>
 
 <section id="history">
   <h2>Transaction History</h2>
   <p>Your demo transactions will appear here.</p>
+
   <div class="converter-box">
+
     <label for="demoAmount">Amount</label>
-    <input id="demoAmount" type="number" min="0" step="any" placeholder="Enter amount">
+
+    <input type="number" id="demoAmount"
+      min="0" step="any" placeholder="Enter amount">
 
     <label for="demoCurrency">Currency</label>
+
     <select id="demoCurrency"></select>
 
-    <button onclick="addTransaction()">Add Demo Transaction</button>
+    <button onclick="addTransaction()">
+      Add Demo Transaction
+    </button>
+
     <div id="transactionList"></div>
+
   </div>
-  <p class="notice">Demo records only. No real money is transferred.</p>
+
+  <p class="notice">
+    Demo records only. No real money is transferred.
+  </p>
 </section>
+
 </main>
 
 <footer>
@@ -209,5 +327,16 @@
 </footer>
 
 <script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/GlobePay/sw.js")
+      .then(() => console.log("GlobePay PWA ready"))
+      .catch(error => console.error("PWA error:", error));
+  });
+}
+</script>
+
 </body>
 </html>
