@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GlobePay | Connect Money</title>
+  <meta name="description" content="GlobePay global payment technology demo.">
+  <title>GlobePay | Connect Money. Connect Worlds.</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <header>
@@ -15,14 +16,16 @@
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#features">Features</a>
+      <a href="#converter">Converter</a>
     </nav>
   </header>
 
   <main>
+
     <section id="home" class="hero">
       <h1>Connect Money.<br>Connect Worlds.</h1>
       <p>Discover the future of global digital payments.</p>
-      <a href="#features" class="btn">Explore GlobePay</a>
+      <a href="#converter" class="btn">Explore GlobePay</a>
       <p class="notice">Educational demo — no real money transfers.</p>
     </section>
 
@@ -37,6 +40,7 @@
 
     <section id="features">
       <h2>Our Features</h2>
+
       <div class="features">
         <article>💱 Currency Converter</article>
         <article>🌍 Global Payments Concept</article>
@@ -44,11 +48,65 @@
         <article>🔐 Security Education</article>
       </div>
     </section>
+
+    <section id="converter">
+      <h2>GlobePay Currency Converter</h2>
+      <p>Try our educational currency converter.</p>
+
+      <div class="converter-box">
+
+        <label for="amount">Enter Amount</label>
+        <input
+          type="number"
+          id="amount"
+          placeholder="Enter amount"
+          min="0"
+          step="any"
+        >
+
+        <label for="from">From</label>
+        <select id="from">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="ETB">ETB</option>
+        </select>
+
+        <label for="to">To</label>
+        <select id="to">
+          <option value="ETB">ETB</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+        </select>
+
+        <button onclick="convertCurrency()">
+          Convert Currency
+        </button>
+
+        <h3 id="result" aria-live="polite">
+          Your result appears here
+        </h3>
+
+        <p class="notice">
+          Demo exchange rates only.
+          Not live financial rates.
+        </p>
+
+      </div>
+    </section>
+
   </main>
 
   <footer>
+    <h3>🌍 GlobePay</h3>
+    <p>Connect Money. Connect Worlds.</p>
     <p>© 2027 GlobePay. Educational Demo.</p>
+    <p>No real money transfers are supported.</p>
   </footer>
+
+  <script src="script.js"></script>
 
 </body>
 </html>
+
