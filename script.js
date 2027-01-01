@@ -1,4 +1,3 @@
-// GlobePay Currency Converter Demo
 
 const currencies = {
   USD: 1,
@@ -14,18 +13,18 @@ function convertCurrency() {
 
   const from = document.getElementById("from").value;
   const to = document.getElementById("to").value;
+  const result = document.getElementById("result");
 
   if (!Number.isFinite(amount) || amount <= 0) {
-    document.getElementById("result").textContent =
-      "Please enter a valid amount.";
+    result.textContent = "Please enter a valid amount.";
     return;
   }
 
   const usdAmount = amount / currencies[from];
-  const converted = usdAmount * currencies[to];
+  const convertedAmount = usdAmount * currencies[to];
 
-  document.getElementById("result").textContent =
-    `${amount} ${from} = ${converted.toFixed(2)} ${to}`;
+  result.textContent =
+    `${amount} ${from} = ${convertedAmount.toFixed(2)} ${to}`;
 }
 
 console.log("GlobePay Demo is ready!");
