@@ -15,6 +15,7 @@
     <a href="#about">About</a>
     <a href="#login">Account</a>
     <a href="#dashboard">Dashboard</a>
+    <a href="#countries">Countries</a>
     <a href="#converter">Converter</a>
     <a href="#transfer">Transfer</a>
     <a href="#history">History</a>
@@ -22,143 +23,150 @@
 </header>
 
 <main>
-
 <section class="hero" id="home">
   <h1>Connect Money. Connect Worlds.</h1>
-  <p>Explore the future of international payments with GlobePay.</p>
-  <a href="#transfer" class="btn">Explore GlobePay</a>
+  <p>Explore international payments with GlobePay.</p>
+  <a href="#countries" class="btn">Explore Countries</a>
   <p class="notice">Educational demo only. No real money transfers.</p>
 </section>
 
 <section id="about">
   <h2>About GlobePay</h2>
-  <p>
-    GlobePay is an educational FinTech demo project
-    for currency conversion and simulated transactions.
-  </p>
+  <p>GlobePay is an educational FinTech demo for currency conversion and simulated international transactions.</p>
 </section>
 
 <section id="login">
   <h2>GlobePay Account</h2>
-  <p>Create a demo profile or enter with your demo name.</p>
-
   <div class="converter-box">
     <div id="loginForm">
       <label for="username">Your Demo Name</label>
-      <input type="text" id="username" placeholder="Enter a demo name">
+      <input id="username" type="text" placeholder="Enter a demo name">
       <button onclick="demoLogin()">Sign Up / Login</button>
     </div>
-
     <div id="userPanel" hidden>
       <h3 id="welcomeMessage">Welcome!</h3>
       <button onclick="demoLogout()">Logout</button>
     </div>
-
     <p id="loginMessage"></p>
   </div>
-
-  <p class="notice">
-    Demo profile only. Do not enter real passwords or sensitive information.
-  </p>
+  <p class="notice">Demo profile only. Do not enter real passwords or sensitive information.</p>
 </section>
 
 <section id="dashboard">
   <h2>GlobePay Dashboard</h2>
   <p>Your demo activity overview.</p>
-
   <div class="features">
     <article>
       <h3>Total Transactions</h3>
       <h2 id="totalTransactions">0</h2>
     </article>
-
     <article>
       <h3>Total Demo Amount</h3>
       <h2 id="totalAmount">0.00 USD</h2>
     </article>
-
     <article>
       <h3>Supported Currencies</h3>
-      <h2 id="currencyCount">4</h2>
+      <h2 id="currencyCount">12</h2>
     </article>
   </div>
 </section>
 
-<section id="features">
-  <h2>Our Features</h2>
-  <div class="features">
-    <article>
-      <h3>Currency Converter</h3>
-      <p>Convert between different currencies.</p>
-    </article>
-    <article>
-      <h3>Demo Transfers</h3>
-      <p>Explore simulated international transfers.</p>
-    </article>
-    <article>
-      <h3>Transaction History</h3>
-      <p>View your demo transaction records.</p>
-    </article>
+<section id="countries">
+  <h2>Global Countries & Currencies</h2>
+  <p>Choose a country to discover its currency.</p>
+  <div class="converter-box">
+    <label for="countrySelect">Select Country</label>
+    <select id="countrySelect" onchange="showCountryCurrency()">
+      <option value="">Choose a country</option>
+      <option value="ET">🇪🇹 Ethiopia</option>
+      <option value="US">🇺🇸 United States</option>
+      <option value="GB">🇬🇧 United Kingdom</option>
+      <option value="EU">🇪🇺 Eurozone</option>
+      <option value="KE">🇰🇪 Kenya</option>
+      <option value="NG">🇳🇬 Nigeria</option>
+      <option value="CA">🇨🇦 Canada</option>
+      <option value="JP">🇯🇵 Japan</option>
+      <option value="IN">🇮🇳 India</option>
+      <option value="ZA">🇿🇦 South Africa</option>
+      <option value="AE">🇦🇪 United Arab Emirates</option>
+      <option value="AU">🇦🇺 Australia</option>
+    </select>
+    <div id="countryResult" aria-live="polite"></div>
   </div>
+
+  <div class="country-grid">
+    <article>🇪🇹 Ethiopia <strong>ETB</strong></article>
+    <article>🇺🇸 United States <strong>USD</strong></article>
+    <article>🇬🇧 United Kingdom <strong>GBP</strong></article>
+    <article>🇪🇺 Eurozone <strong>EUR</strong></article>
+    <article>🇰🇪 Kenya <strong>KES</strong></article>
+    <article>🇳🇬 Nigeria <strong>NGN</strong></article>
+    <article>🇨🇦 Canada <strong>CAD</strong></article>
+    <article>🇯🇵 Japan <strong>JPY</strong></article>
+    <article>🇮🇳 India <strong>INR</strong></article>
+    <article>🇿🇦 South Africa <strong>ZAR</strong></article>
+    <article>🇦🇪 UAE <strong>AED</strong></article>
+    <article>🇦🇺 Australia <strong>AUD</strong></article>
+  </div>
+  <p class="notice">Starter country list. More countries can be added later.</p>
 </section>
 
 <section id="converter">
   <h2>Currency Converter</h2>
-
   <div class="converter-box">
     <label for="amount">Amount</label>
-    <input type="number" id="amount" placeholder="Enter amount" min="0">
+    <input type="number" id="amount" min="0" step="any" placeholder="Enter amount">
 
     <label for="from">From</label>
-    <select id="from">
-      <option value="USD">USD</option>
-      <option value="EUR">EUR</option>
-      <option value="GBP">GBP</option>
-      <option value="ETB">ETB</option>
-    </select>
+    <select id="from"></select>
 
     <label for="to">To</label>
-    <select id="to">
-      <option value="ETB">ETB</option>
-      <option value="USD">USD</option>
-      <option value="EUR">EUR</option>
-      <option value="GBP">GBP</option>
-    </select>
+    <select id="to"></select>
 
     <button onclick="convertCurrency()">Convert Currency</button>
-    <p id="result"></p>
+    <p id="result" aria-live="polite"></p>
   </div>
-
-  <p class="notice">Sample exchange rates for demonstration only.</p>
+  <p class="notice">Illustrative sample rates only. These are not live exchange rates.</p>
 </section>
 
 <section id="transfer">
   <h2>Global Demo Transfer</h2>
   <p>Try a simulated international transfer.</p>
-
   <div class="converter-box">
     <label for="senderName">Sender Name</label>
-    <input type="text" id="senderName" placeholder="Your demo name">
+    <input id="senderName" type="text" placeholder="Your demo name">
 
     <label for="receiverName">Receiver Name</label>
-    <input type="text" id="receiverName" placeholder="Receiver demo name">
+    <input id="receiverName" type="text" placeholder="Receiver demo name">
 
     <label for="receiverCountry">Receiver Country</label>
-    <input type="text" id="receiverCountry" placeholder="Example: Kenya">
-
-    <label for="transferAmount">Transfer Amount</label>
-    <input type="number" id="transferAmount" placeholder="Enter amount" min="0">
-
-    <label for="transferCurrency">Currency</label>
-    <select id="transferCurrency">
-      <option value="USD">USD</option>
-      <option value="EUR">EUR</option>
-      <option value="GBP">GBP</option>
-      <option value="ETB">ETB</option>
+    <select id="receiverCountry" onchange="updateTransferCurrency()">
+      <option value="">Choose receiver country</option>
+      <option value="ET">🇪🇹 Ethiopia</option>
+      <option value="US">🇺🇸 United States</option>
+      <option value="GB">🇬🇧 United Kingdom</option>
+      <option value="EU">🇪🇺 Eurozone</option>
+      <option value="KE">🇰🇪 Kenya</option>
+      <option value="NG">🇳🇬 Nigeria</option>
+      <option value="CA">🇨🇦 Canada</option>
+      <option value="JP">🇯🇵 Japan</option>
+      <option value="IN">🇮🇳 India</option>
+      <option value="ZA">🇿🇦 South Africa</option>
+      <option value="AE">🇦🇪 United Arab Emirates</option>
+      <option value="AU">🇦🇺 Australia</option>
     </select>
 
+    <label for="transferCurrency">Receiver Currency</label>
+    <select id="transferCurrency" disabled>
+      <option value="">Choose a country first</option>
+    </select>
+    <p class="notice">Currency is selected automatically from the receiver country.</p>
+
+    <label for="transferAmount">Transfer Amount</label>
+    <input id="transferAmount" type="number" min="0" step="any" placeholder="Enter amount">
+
     <button onclick="simulateTransfer()">Simulate Transfer</button>
-    <p id="transferResult"></p>
+    <p id="transferResult" aria-live="polite"></p>
   </div>
 
   <div id="receipt" class="receipt-box" hidden>
@@ -169,39 +177,28 @@
     <p><strong>Country:</strong> <span id="receiptCountry"></span></p>
     <p><strong>Amount:</strong> <span id="receiptAmount"></span></p>
     <p><strong>Date:</strong> <span id="receiptDate"></span></p>
-    <p><strong>Status:</strong> Simulated</p>
+    <p><strong>Status:</strong> Simulated only</p>
     <button onclick="printReceipt()">Print Receipt</button>
     <p class="notice">Demo receipt only. No real payment was made.</p>
   </div>
-
-  <p class="notice">
-    Simulation only. No payment, bank connection or real transfer occurs.
-  </p>
+  <p class="notice">No bank connection or real transfer occurs.</p>
 </section>
 
 <section id="history">
   <h2>Transaction History</h2>
   <p>Your demo transactions will appear here.</p>
-
   <div class="converter-box">
     <label for="demoAmount">Amount</label>
-    <input type="number" id="demoAmount" placeholder="Enter amount" min="0">
+    <input id="demoAmount" type="number" min="0" step="any" placeholder="Enter amount">
 
     <label for="demoCurrency">Currency</label>
-    <select id="demoCurrency">
-      <option value="USD">USD</option>
-      <option value="EUR">EUR</option>
-      <option value="GBP">GBP</option>
-      <option value="ETB">ETB</option>
-    </select>
+    <select id="demoCurrency"></select>
 
     <button onclick="addTransaction()">Add Demo Transaction</button>
     <div id="transactionList"></div>
   </div>
-
-  <p class="notice">Demo only. No real money is transferred.</p>
+  <p class="notice">Demo records only. No real money is transferred.</p>
 </section>
-
 </main>
 
 <footer>
