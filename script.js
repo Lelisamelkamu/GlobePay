@@ -1,4 +1,3 @@
-
 const currencies = {
   USD: 1,
   EUR: 0.92,
@@ -6,7 +5,7 @@ const currencies = {
   ETB: 155
 };
 
-// LOAD SAVED DEMO TRANSACTIONS
+// LOAD SAVED DATA
 let transactions = [];
 
 try {
@@ -16,18 +15,55 @@ try {
   transactions = [];
 }
 
-// SAVE TRANSACTIONS
-function saveTransactions() {
-  try {
-    localStorage.setItem(
-      "globepayTransactions",
-      JSON.stringify(transactions)
-    );
-    return true;
-  } catch (error) {
-    alert("Could not save data in this browser.");
-    return false;
+// DEMO LOGIN
+function demoLogin() {
+  const username = document
+    .getElementById("username").value.trim();
+
+  const message = document.getElementById("loginMessage");
+
+  if (!username) {
+    message.textContent = "Please enter a demo name.";
+    return;
   }
+
+  try {
+    localStorage.setItem("globepayUsername", username);
+  } catch (error) {
+    message.textContent = "Browser storage is unavailable.";
+    return;
+  }
+
+  showUser();
+}
+
+// DISPLAY USER
+function showUser() {
+  const username = localStorage.getItem("globepayUsername");
+
+  const loginForm = document.getElementById("loginForm");
+  const userPanel = document.getElementById("userPanel");
+  const welcome = document.getElementById("welcomeMessage");
+
+  if (username) {
+    loginForm.hidden = true;
+    userPanel.hidden = false;
+    welcome.textContent = "Welcome, " + username + "!";
+  } else {
+    loginForm.hidden = false;
+    userPanel.hidden = true;
+  }
+}
+
+// DEMO LOGOUT
+function demoLogout() {
+  localStorage.removeItem("globepayUsername");
+
+  document.getElementById("username").value = "";
+  document.getElementById("loginMessage").textContent =
+    "You have logged out.";
+
+  showUser();
 }
 
 // CURRENCY CONVERTER
@@ -52,7 +88,21 @@ function convertCurrency() {
     `${amount.toFixed(2)} ${from} = ${converted.toFixed(2)} ${to}`;
 }
 
-// ADD A DEMO TRANSACTION
+// SAVE TRANSACTIONS
+function saveTransactions() {
+  try {
+    localStorage.setItem(
+      "globepayTransactions",
+      JSON.stringify(transactions)
+    );
+    return true;
+  } catch (error) {
+    alert("Could not save transaction.");
+    return false;
+  }
+}
+
+// ADD DEMO TRANSACTION
 function addTransaction() {
   const amount = Number(
     document.getElementById("demoAmount").value
@@ -66,14 +116,12 @@ function addTransaction() {
     return;
   }
 
-  const transaction = {
+  transactions.unshift({
     type: "Demo transaction",
-    amount: amount,
-    currency: currency,
+    amount,
+    currency,
     date: new Date().toLocaleString()
-  };
-
-  transactions.unshift(transaction);
+  });
 
   if (!saveTransactions()) {
     transactions.shift();
@@ -86,7 +134,7 @@ function addTransaction() {
   updateDashboard();
 }
 
-// SIMULATE INTERNATIONAL TRANSFER
+// SIMULATED INTERNATIONAL TRANSFER
 function simulateTransfer() {
   const sender = document
     .getElementById("senderName").value.trim();
@@ -108,28 +156,24 @@ function simulateTransfer() {
     document.getElementById("transferResult");
 
   if (!sender || !receiver || !country) {
-    result.textContent =
-      "Please complete all name and country fields.";
+    result.textContent = "Please complete all fields.";
     return;
   }
 
   if (!Number.isFinite(amount) || amount <= 0) {
-    result.textContent =
-      "Please enter a valid transfer amount.";
+    result.textContent = "Please enter a valid amount.";
     return;
   }
 
-  const transaction = {
+  transactions.unshift({
     type: "Simulated international transfer",
-    sender: sender,
-    receiver: receiver,
-    country: country,
-    amount: amount,
-    currency: currency,
+    sender,
+    receiver,
+    country,
+    amount,
+    currency,
     date: new Date().toLocaleString()
-  };
-
-  transactions.unshift(transaction);
+  });
 
   if (!saveTransactions()) {
     transactions.shift();
@@ -148,7 +192,7 @@ function simulateTransfer() {
   updateDashboard();
 }
 
-// DISPLAY TRANSACTION HISTORY
+// DISPLAY HISTORY
 function displayTransactions() {
   const list =
     document.getElementById("transactionList");
@@ -158,9 +202,9 @@ function displayTransactions() {
   list.replaceChildren();
 
   if (transactions.length === 0) {
-    const message = document.createElement("p");
-    message.textContent = "No demo transactions yet.";
-    list.appendChild(message);
+    const empty = document.createElement("p");
+    empty.textContent = "No demo transactions yet.";
+    list.appendChild(empty);
     return;
   }
 
@@ -173,20 +217,19 @@ function displayTransactions() {
     card.style.borderRadius = "8px";
 
     const title = document.createElement("strong");
-    title.textContent = item.type || "Demo transaction";
+    title.textContent = item.type;
 
     const amount = document.createElement("p");
     amount.textContent =
       `${Number(item.amount).toFixed(2)} ${item.currency}`;
 
-    card.appendChild(title);
-    card.appendChild(amount);
+    card.append(title, amount);
 
     if (item.receiver) {
-      const recipient = document.createElement("p");
-      recipient.textContent =
+      const receiver = document.createElement("p");
+      receiver.textContent =
         `Receiver: ${item.receiver} (${item.country})`;
-      card.appendChild(recipient);
+      card.appendChild(receiver);
     }
 
     const status = document.createElement("p");
@@ -196,9 +239,7 @@ function displayTransactions() {
     const date = document.createElement("small");
     date.textContent = item.date || "";
 
-    card.appendChild(status);
-    card.appendChild(date);
-
+    card.append(status, date);
     list.appendChild(card);
   });
 }
@@ -221,23 +262,17 @@ function updateDashboard() {
   totalTransactions.textContent = transactions.length;
 
   const totalUSD = transactions.reduce(function(total, item) {
-    const rate = currencies[item.currency];
-
-    if (!rate || !Number.isFinite(Number(item.amount))) {
-      return total;
-    }
-
-    return total + Number(item.amount) / rate;
+    return total + Number(item.amount) / currencies[item.currency];
   }, 0);
 
   totalAmount.textContent = totalUSD.toFixed(2) + " USD";
-
-  currencyCount.textContent =
-    Object.keys(currencies).length;
+  currencyCount.textContent = Object.keys(currencies).length;
 }
 
-// START GLOBEPAY
+// START APP
+showUser();
 displayTransactions();
 updateDashboard();
 
 console.log("GlobePay Demo is ready!");
+
