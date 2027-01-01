@@ -1,9 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GlobePay global payment technology demo.">
   <title>GlobePay | Connect Money. Connect Worlds.</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -11,30 +11,39 @@
 <body>
 
   <header>
-    <h2>🌍 GlobePay</h2>
+    <h2>GlobePay</h2>
+
     <nav>
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#features">Features</a>
       <a href="#converter">Converter</a>
+      <a href="#history">History</a>
     </nav>
   </header>
 
   <main>
 
-    <section id="home" class="hero">
-      <h1>Connect Money.<br>Connect Worlds.</h1>
-      <p>Discover the future of global digital payments.</p>
-      <a href="#converter" class="btn">Explore GlobePay</a>
-      <p class="notice">Educational demo — no real money transfers.</p>
+    <section class="hero" id="home">
+      <h1>Connect Money. Connect Worlds.</h1>
+      <p>
+        Explore the future of international payments
+        with GlobePay.
+      </p>
+      <a href="#converter" class="btn">
+        Try Our Converter
+      </a>
+      <p class="notice">
+        Educational demo only. No real money transfers.
+      </p>
     </section>
 
     <section id="about">
       <h2>About GlobePay</h2>
       <p>
-        GlobePay is an educational fintech project
-        designed to demonstrate international
-        payment technology.
+        GlobePay is an educational FinTech demo project
+        designed to demonstrate international currency
+        conversion and simulated transactions.
       </p>
     </section>
 
@@ -42,26 +51,34 @@
       <h2>Our Features</h2>
 
       <div class="features">
-        <article>💱 Currency Converter</article>
-        <article>🌍 Global Payments Concept</article>
-        <article>📊 Transaction History Demo</article>
-        <article>🔐 Security Education</article>
+        <article>
+          <h3>Currency Converter</h3>
+          <p>Convert between different currencies.</p>
+        </article>
+
+        <article>
+          <h3>Demo Transfers</h3>
+          <p>Explore simulated money transfers.</p>
+        </article>
+
+        <article>
+          <h3>Transaction History</h3>
+          <p>View your demo transaction records.</p>
+        </article>
       </div>
     </section>
 
     <section id="converter">
-      <h2>GlobePay Currency Converter</h2>
-      <p>Try our educational currency converter.</p>
+      <h2>Currency Converter</h2>
 
       <div class="converter-box">
 
-        <label for="amount">Enter Amount</label>
+        <label for="amount">Amount</label>
         <input
           type="number"
           id="amount"
           placeholder="Enter amount"
           min="0"
-          step="any"
         >
 
         <label for="from">From</label>
@@ -84,29 +101,62 @@
           Convert Currency
         </button>
 
-        <h3 id="result" aria-live="polite">
-          Your result appears here
-        </h3>
-
-        <p class="notice">
-          Demo exchange rates only.
-          Not live financial rates.
-        </p>
+        <p id="result"></p>
 
       </div>
+
+      <p class="notice">
+        Exchange rates are sample values for demonstration.
+      </p>
+    </section>
+
+    <section id="history">
+      <h2>Transaction History</h2>
+      <p>Your demo transactions will appear here.</p>
+
+      <div class="converter-box">
+
+        <label for="demoAmount">Amount</label>
+        <input
+          type="number"
+          id="demoAmount"
+          placeholder="Enter amount"
+          min="0"
+        >
+
+        <label for="demoCurrency">Currency</label>
+        <select id="demoCurrency">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="ETB">ETB</option>
+        </select>
+
+        <button onclick="addTransaction()">
+          Add Demo Transaction
+        </button>
+
+        <div id="transactionList"></div>
+
+      </div>
+
+      <p class="notice">
+        Demo only. No real money is transferred.
+      </p>
     </section>
 
   </main>
 
   <footer>
-    <h3>🌍 GlobePay</h3>
+    <h3>GlobePay</h3>
     <p>Connect Money. Connect Worlds.</p>
-    <p>© 2027 GlobePay. Educational Demo.</p>
-    <p>No real money transfers are supported.</p>
+    <p>&copy; 2027 GlobePay Demo Project.</p>
+    <p class="notice">
+      Educational demonstration only.
+    </p>
   </footer>
 
   <script src="script.js"></script>
 
 </body>
 </html>
-
