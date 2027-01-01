@@ -16,6 +16,7 @@
     <a href="#about">About</a>
     <a href="#dashboard">Dashboard</a>
     <a href="#converter">Converter</a>
+    <a href="#transfer">Transfer</a>
     <a href="#history">History</a>
   </nav>
 </header>
@@ -31,28 +32,21 @@
 
 <section id="about">
   <h2>About GlobePay</h2>
-  <p>
-    GlobePay is an educational FinTech demo project
-    designed to demonstrate currency conversion
-    and simulated transactions.
-  </p>
+  <p>GlobePay is an educational FinTech demo project designed to demonstrate currency conversion and simulated transactions.</p>
 </section>
 
 <section id="dashboard">
   <h2>GlobePay Dashboard</h2>
   <p>Your demo activity overview.</p>
-
   <div class="features">
     <article>
       <h3>Total Transactions</h3>
       <h2 id="totalTransactions">0</h2>
     </article>
-
     <article>
       <h3>Total Demo Amount</h3>
       <h2 id="totalAmount">0.00</h2>
     </article>
-
     <article>
       <h3>Supported Currencies</h3>
       <h2 id="currencyCount">4</h2>
@@ -67,12 +61,10 @@
       <h3>Currency Converter</h3>
       <p>Convert between different currencies.</p>
     </article>
-
     <article>
       <h3>Demo Transfers</h3>
       <p>Explore simulated transactions.</p>
     </article>
-
     <article>
       <h3>Transaction History</h3>
       <p>View your demo records.</p>
@@ -82,7 +74,6 @@
 
 <section id="converter">
   <h2>Currency Converter</h2>
-
   <div class="converter-box">
     <label for="amount">Amount</label>
     <input type="number" id="amount" placeholder="Enter amount" min="0">
@@ -106,8 +97,42 @@
     <button onclick="convertCurrency()">Convert Currency</button>
     <p id="result"></p>
   </div>
-
   <p class="notice">Sample exchange rates for demonstration only.</p>
+</section>
+
+<section id="transfer">
+  <h2>Global Demo Transfer</h2>
+  <p>Try a simulated international transfer.</p>
+
+  <div class="converter-box">
+    <label for="senderName">Sender Name</label>
+    <input type="text" id="senderName" placeholder="Your name">
+
+    <label for="receiverName">Receiver Name</label>
+    <input type="text" id="receiverName" placeholder="Receiver name">
+
+    <label for="receiverCountry">Receiver Country</label>
+    <input type="text" id="receiverCountry" placeholder="Example: Kenya">
+
+    <label for="transferAmount">Transfer Amount</label>
+    <input type="number" id="transferAmount" placeholder="Enter amount" min="0">
+
+    <label for="transferCurrency">Currency</label>
+    <select id="transferCurrency">
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+      <option value="GBP">GBP</option>
+      <option value="ETB">ETB</option>
+    </select>
+
+    <button onclick="simulateTransfer()">Simulate Transfer</button>
+
+    <p id="transferResult"></p>
+  </div>
+
+  <p class="notice">
+    Simulation only. No payment, bank connection, or real transfer is performed.
+  </p>
 </section>
 
 <section id="history">
