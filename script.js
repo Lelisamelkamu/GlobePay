@@ -1,19 +1,48 @@
+// GLOBEPAY: EDUCATIONAL DEMO ONLY
+
+// Illustrative rates: units of currency per 1 USD.
+// These are NOT live exchange rates.
 const currencies = {
   USD: 1,
   EUR: 0.92,
   GBP: 0.79,
-  ETB: 155
+  ETB: 155,
+  KES: 129,
+  NGN: 1500,
+  CAD: 1.36,
+  JPY: 157,
+  INR: 83,
+  ZAR: 18.5,
+  AED: 3.67,
+  AUD: 1.5
+};
+
+// COUNTRY AND CURRENCY DATA
+const countries = {
+  ET: { name: "Ethiopia", currency: "ETB", flag: "🇪🇹" },
+  US: { name: "United States", currency: "USD", flag: "🇺🇸" },
+  GB: { name: "United Kingdom", currency: "GBP", flag: "🇬🇧" },
+  EU: { name: "Eurozone", currency: "EUR", flag: "🇪🇺" },
+  KE: { name: "Kenya", currency: "KES", flag: "🇰🇪" },
+  NG: { name: "Nigeria", currency: "NGN", flag: "🇳🇬" },
+  CA: { name: "Canada", currency: "CAD", flag: "🇨🇦" },
+  JP: { name: "Japan", currency: "JPY", flag: "🇯🇵" },
+  IN: { name: "India", currency: "INR", flag: "🇮🇳" },
+  ZA: { name: "South Africa", currency: "ZAR", flag: "🇿🇦" },
+  AE: { name: "United Arab Emirates", currency: "AED", flag: "🇦🇪" },
+  AU: { name: "Australia", currency: "AUD", flag: "🇦🇺" }
 };
 
 // LOAD SAVED TRANSACTIONS
 let transactions = [];
 
 try {
-  transactions =
-    JSON.parse(localStorage.getItem("globepayTransactions")) || [];
+  const saved = JSON.parse(
+    localStorage.getItem("globepayTransactions")
+  );
 
-  if (!Array.isArray(transactions)) {
-    transactions = [];
+  if (Array.isArray(saved)) {
+    transactions = saved;
   }
 } catch (error) {
   transactions = [];
@@ -33,13 +62,50 @@ function saveTransactions() {
   }
 }
 
+// POPULATE CURRENCY SELECTORS
+function populateCurrencySelectors() {
+  const selectors = [
+    document.getElementById("from"),
+    document.getElementById("to"),
+    document.getElementById("demoCurrency")
+  ];
+
+  selectors.forEach(function(select) {
+    if (!select) return;
+
+    const previousValue = select.value;
+    select.replaceChildren();
+
+    Object.keys(currencies).forEach(function(code) {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = code;
+      select.appendChild(option);
+    });
+
+    if (currencies[previousValue]) {
+      select.value = previousValue;
+    }
+  });
+
+  const from = document.getElementById("from");
+  const to = document.getElementById("to");
+
+  if (from && !from.value) from.value = "USD";
+  if (to && !to.value) to.value = "ETB";
+
+  const demoCurrency = document.getElementById("demoCurrency");
+  if (demoCurrency && !demoCurrency.value) {
+    demoCurrency.value = "USD";
+  }
+}
+
 // DEMO LOGIN
 function demoLogin() {
-  const username =
-    document.getElementById("username").value.trim();
+  const username = document
+    .getElementById("username").value.trim();
 
-  const message =
-    document.getElementById("loginMessage");
+  const message = document.getElementById("loginMessage");
 
   if (!username) {
     message.textContent = "Please enter a demo name.";
@@ -57,11 +123,19 @@ function demoLogin() {
 
 // SHOW USER
 function showUser() {
-  const username = localStorage.getItem("globepayUsername");
+  let username = "";
+
+  try {
+    username = localStorage.getItem("globepayUsername") || "";
+  } catch (error) {
+    username = "";
+  }
 
   const loginForm = document.getElementById("loginForm");
   const userPanel = document.getElementById("userPanel");
   const welcome = document.getElementById("welcomeMessage");
+
+  if (!loginForm || !userPanel || !welcome) return;
 
   if (username) {
     loginForm.hidden = true;
@@ -75,13 +149,62 @@ function showUser() {
 
 // DEMO LOGOUT
 function demoLogout() {
-  localStorage.removeItem("globepayUsername");
+  try {
+    localStorage.removeItem("globepayUsername");
+  } catch (error) {
+    // Continue showing the login form.
+  }
 
   document.getElementById("username").value = "";
   document.getElementById("loginMessage").textContent =
     "You have logged out.";
 
   showUser();
+}
+
+// SHOW COUNTRY CURRENCY
+function showCountryCurrency() {
+  const code = document.getElementById("countrySelect").value;
+  const result = document.getElementById("countryResult");
+
+  if (!code || !countries[code]) {
+    result.textContent = "";
+    return;
+  }
+
+  const country = countries[code];
+
+  result.textContent =
+    `${country.flag} ${country.name} uses ${country.currency}.`;
+}
+
+// AUTOMATICALLY SELECT TRANSFER CURRENCY
+function updateTransferCurrency() {
+  const countryCode =
+    document.getElementById("receiverCountry").value;
+
+  const currencySelect =
+    document.getElementById("transferCurrency");
+
+  currencySelect.replaceChildren();
+
+  if (!countryCode || !countries[countryCode]) {
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = "Choose a country first";
+    currencySelect.appendChild(option);
+    currencySelect.disabled = true;
+    return;
+  }
+
+  const country = countries[countryCode];
+  const option = document.createElement("option");
+
+  option.value = country.currency;
+  option.textContent = country.currency;
+  currencySelect.appendChild(option);
+
+  currencySelect.disabled = true;
 }
 
 // CURRENCY CONVERTER
@@ -96,6 +219,11 @@ function convertCurrency() {
 
   if (!Number.isFinite(amount) || amount <= 0) {
     result.textContent = "Please enter a valid amount.";
+    return;
+  }
+
+  if (!currencies[from] || !currencies[to]) {
+    result.textContent = "Please select valid currencies.";
     return;
   }
 
@@ -123,8 +251,9 @@ function addTransaction() {
   const transaction = {
     id: "GP-" + Date.now(),
     type: "Demo transaction",
-    amount,
-    currency,
+    amount: amount,
+    currency: currency,
+    country: "Not specified",
     date: new Date().toLocaleString()
   };
 
@@ -149,20 +278,17 @@ function simulateTransfer() {
   const receiver = document
     .getElementById("receiverName").value.trim();
 
-  const country = document
-    .getElementById("receiverCountry").value.trim();
+  const countryCode =
+    document.getElementById("receiverCountry").value;
 
   const amount = Number(
     document.getElementById("transferAmount").value
   );
 
-  const currency =
-    document.getElementById("transferCurrency").value;
-
   const result =
     document.getElementById("transferResult");
 
-  if (!sender || !receiver || !country) {
+  if (!sender || !receiver || !countryCode) {
     result.textContent = "Please complete all fields.";
     return;
   }
@@ -172,14 +298,31 @@ function simulateTransfer() {
     return;
   }
 
+  const country = countries[countryCode];
+
+  if (!country) {
+    result.textContent = "Please select a valid country.";
+    return;
+  }
+
+  const currency =
+    document.getElementById("transferCurrency").value;
+
+  if (currency !== country.currency) {
+    result.textContent = "Country and currency do not match.";
+    return;
+  }
+
   const transaction = {
     id: "GP-" + Date.now(),
     type: "Simulated international transfer",
-    sender,
-    receiver,
-    country,
-    amount,
-    currency,
+    sender: sender,
+    receiver: receiver,
+    country: country.name,
+    countryCode: countryCode,
+    flag: country.flag,
+    amount: amount,
+    currency: currency,
     date: new Date().toLocaleString()
   };
 
@@ -192,7 +335,7 @@ function simulateTransfer() {
   }
 
   result.textContent =
-    `Demo successful! ${amount.toFixed(2)} ${currency} simulated for ${receiver} in ${country}. No money was sent.`;
+    `Demo successful! ${amount.toFixed(2)} ${currency} simulated for ${receiver} in ${country.name}. No money was sent.`;
 
   showReceipt(transaction);
 
@@ -201,35 +344,35 @@ function simulateTransfer() {
   document.getElementById("receiverCountry").value = "";
   document.getElementById("transferAmount").value = "";
 
+  updateTransferCurrency();
   displayTransactions();
   updateDashboard();
 }
 
 // SHOW TRANSACTION RECEIPT
 function showReceipt(transaction) {
-  document.getElementById("receipt").hidden = false;
+  const receipt = document.getElementById("receipt");
+  receipt.hidden = false;
 
   document.getElementById("receiptId").textContent =
     transaction.id;
 
   document.getElementById("receiptSender").textContent =
-    transaction.sender;
+    transaction.sender || "Demo user";
 
   document.getElementById("receiptReceiver").textContent =
-    transaction.receiver;
+    transaction.receiver || "Demo transaction";
 
   document.getElementById("receiptCountry").textContent =
-    transaction.country;
+    `${transaction.flag || ""} ${transaction.country || "Not specified"}`;
 
   document.getElementById("receiptAmount").textContent =
     `${Number(transaction.amount).toFixed(2)} ${transaction.currency}`;
 
   document.getElementById("receiptDate").textContent =
-    transaction.date;
+    transaction.date || "";
 
-  document.getElementById("receipt").scrollIntoView({
-    behavior: "smooth"
-  });
+  receipt.scrollIntoView({ behavior: "smooth" });
 }
 
 // PRINT RECEIPT
@@ -239,8 +382,7 @@ function printReceipt() {
 
 // DISPLAY TRANSACTION HISTORY
 function displayTransactions() {
-  const list =
-    document.getElementById("transactionList");
+  const list = document.getElementById("transactionList");
 
   if (!list) return;
 
@@ -261,14 +403,14 @@ function displayTransactions() {
 
     const amount = document.createElement("p");
     amount.textContent =
-      `${Number(item.amount).toFixed(2)} ${item.currency}`;
+      `${Number(item.amount).toFixed(2)} ${item.currency || ""}`;
 
     card.append(title, amount);
 
     if (item.receiver) {
       const receiver = document.createElement("p");
       receiver.textContent =
-        `Receiver: ${item.receiver} (${item.country})`;
+        `Receiver: ${item.receiver} (${item.country || "Unknown country"})`;
       card.appendChild(receiver);
     }
 
@@ -317,9 +459,9 @@ function updateDashboard() {
 }
 
 // START GLOBEPAY
+populateCurrencySelectors();
 showUser();
 displayTransactions();
 updateDashboard();
 
-console.log("GlobePay Demo is ready!");
-
+console.log("GlobePay Global Demo is ready!");
