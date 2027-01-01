@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +13,7 @@
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
+    <a href="#login">Login</a>
     <a href="#dashboard">Dashboard</a>
     <a href="#converter">Converter</a>
     <a href="#transfer">Transfer</a>
@@ -26,27 +26,55 @@
 <section class="hero" id="home">
   <h1>Connect Money. Connect Worlds.</h1>
   <p>Explore the future of international payments with GlobePay.</p>
-  <a href="#dashboard" class="btn">Explore Dashboard</a>
+  <a href="#login" class="btn">Get Started</a>
   <p class="notice">Educational demo only. No real money transfers.</p>
 </section>
 
 <section id="about">
   <h2>About GlobePay</h2>
-  <p>GlobePay is an educational FinTech demo project designed to demonstrate currency conversion and simulated transactions.</p>
+  <p>GlobePay is an educational FinTech demo project for currency conversion and simulated transactions.</p>
+</section>
+
+<section id="login">
+  <h2>GlobePay Account</h2>
+  <p>Create a demo profile or enter with your demo name.</p>
+
+  <div class="converter-box">
+    <div id="loginForm">
+      <label for="username">Your Demo Name</label>
+      <input type="text" id="username" placeholder="Enter a demo name">
+
+      <button onclick="demoLogin()">Sign Up / Login</button>
+    </div>
+
+    <div id="userPanel" hidden>
+      <h3 id="welcomeMessage">Welcome!</h3>
+      <button onclick="demoLogout()">Logout</button>
+    </div>
+
+    <p id="loginMessage"></p>
+  </div>
+
+  <p class="notice">
+    Demo profile only. Do not enter real passwords or sensitive information.
+  </p>
 </section>
 
 <section id="dashboard">
   <h2>GlobePay Dashboard</h2>
   <p>Your demo activity overview.</p>
+
   <div class="features">
     <article>
       <h3>Total Transactions</h3>
       <h2 id="totalTransactions">0</h2>
     </article>
+
     <article>
       <h3>Total Demo Amount</h3>
       <h2 id="totalAmount">0.00</h2>
     </article>
+
     <article>
       <h3>Supported Currencies</h3>
       <h2 id="currencyCount">4</h2>
@@ -59,7 +87,7 @@
   <div class="features">
     <article>
       <h3>Currency Converter</h3>
-      <p>Convert between different currencies.</p>
+      <p>Convert different currencies.</p>
     </article>
     <article>
       <h3>Demo Transfers</h3>
@@ -126,13 +154,10 @@
     </select>
 
     <button onclick="simulateTransfer()">Simulate Transfer</button>
-
     <p id="transferResult"></p>
   </div>
 
-  <p class="notice">
-    Simulation only. No payment, bank connection, or real transfer is performed.
-  </p>
+  <p class="notice">Simulation only. No real payment or transfer occurs.</p>
 </section>
 
 <section id="history">
